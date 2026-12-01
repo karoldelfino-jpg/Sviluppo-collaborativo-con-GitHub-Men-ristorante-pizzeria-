@@ -1,66 +1,564 @@
-<!-- elenco pizze -->
-<div id="Pizze" class="tm-tab-content">
-  <div class="tm-list">
-    <div class="tm-list-item">
-      <img src="img/pizza1.jpg" alt="Image" class="tm-list-item-img">
-      <div class="tm-black-bg tm-list-item-text">
-        <h3 class="tm-list-item-name">Pizza Margherita <span class="tm-list-item-price">€10.00</span></h3>
-        <p class="tm-list-item-description">Pomodoro, basilico e mozzarella di bufala.</p>
-      </div>
-    </div>
-    <div class="tm-list-item">
-      <img src="img/pizza2.jpg" alt="Image" class="tm-list-item-img">
-      <div class="tm-black-bg tm-list-item-text">
-        <h3 class="tm-list-item-name">Pizza Diavola <span class="tm-list-item-price">€11.50</span></h3>
-        <p class="tm-list-item-description">Pomodoro, mozzarella di bufala e salame piccante.</p>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- elenco dolci -->
-<div id="Dolci" class="tm-tab-content">
-  <div class="tm-list">
-    <div class="tm-list-item">
-      <img src="img/pastiera.jpg" alt="Image" class="tm-list-item-img">
-      <div class="tm-black-bg tm-list-item-text">
-        <h3 class="tm-list-item-name">Pastiera napoletana <span class="tm-list-item-price">€5.00</span></h3>
-        <p class="tm-list-item-description">Dalla ricetta originale della tradizione partenopea.</p>
-      </div>
-    </div>
-    <div class="tm-list-item">
-      <img src="img/tiramisu.jpg" alt="Image" class="tm-list-item-img">
-      <div class="tm-black-bg tm-list-item-text">
-        <h3 class="tm-list-item-name">Tiramisuper <span class="tm-list-item-price">€5.50</span></h3>
-        <p class="tm-list-item-description">Rivisitazione con mascarpone fresco e cacao.</p>
-      </div>
-    </div>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Dolce Pizza | Pizzeria & Ristorante</title>
 
-<!-- elenco bevande -->
-<div id="Bevande" class="tm-tab-content">
-  <div class="tm-list">
-    <div class="tm-list-item">
-      <img src="img/espresso.png" alt="Image" class="tm-list-item-img">
-      <div class="tm-black-bg tm-list-item-text">
-        <h3 class="tm-list-item-name">Caff&egrave; Espresso <span class="tm-list-item-price">€2.50</span></h3>
-        <p class="tm-list-item-description">Miscela arabica di qualit&agrave; superiore.</p>
-      </div>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #c83d27;
+    --dark: #201b18;
+    --cream: #fff8ed;
+    --gold: #d7a65a;
+    --muted: #81776e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(32,27,24,.96);
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span { color: var(--gold); }
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 130px 8% 70px;
+    background:
+    linear-gradient(90deg, rgba(20,15,12,.88), rgba(20,15,12,.25)),
+    url('https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=2000&q=85') center/cover;
+    color: white;
+}
+
+.hero-content { max-width: 650px; }
+
+.tag {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.08;
+    margin: 22px 0;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+    color: #eee2d5;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 520px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 16px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 30px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #a82f1d;
+    transform: translateY(-3px);
+}
+
+section { padding: 95px 8%; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title small {
+    color: var(--red);
+    letter-spacing: 4px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 52px);
+    margin-top: 12px;
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.about p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.menu {
+    background: #f3eadc;
+}
+
+.menu-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.category-btn {
+    padding: 12px 25px;
+    border: 1px solid #d5c6b3;
+    background: transparent;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.category-btn.active,
+.category-btn:hover {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.menu-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.1);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-content { padding: 22px; }
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.card-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.price {
+    color: var(--red);
+    font-weight: 800;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.card-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.hidden { display: none; }
+
+.special {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.special h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin: 15px 0;
+}
+
+.special p {
+    color: #d3c7ba;
+    line-height: 1.8;
+}
+
+.contacts {
+    background: #f3eadc;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.contact-card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 10px;
+}
+
+.contact-card .emoji {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media(max-width: 850px) {
+    nav { gap: 12px; }
+    nav a { font-size: 12px; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .about { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 550px) {
+    header { padding: 15px 5%; }
+    .logo { font-size: 20px; }
+    nav { gap: 9px; }
+    nav a { font-size: 10px; }
+    section { padding: 70px 5%; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero { min-height: 90vh; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LA DOLCE <span>PIZZA.</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#menu">Menu</a>
+        <a href="#contatti">Contatti</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">Tradizione italiana dal 1998</div>
+        <h1>Il gusto della <span>vera pizza</span> italiana.</h1>
+        <p>
+            Ingredienti selezionati, impasti preparati con passione
+            e sapori autentici. Vieni a vivere un'esperienza
+            indimenticabile.
+        </p>
+        <a href="#menu" class="btn">SCOPRI IL MENU →</a>
     </div>
-    <div class="tm-list-item">
-      <img src="img/birra.jpg" alt="Image" class="tm-list-item-img">
-      <div class="tm-black-bg tm-list-item-text">
-        <h3 class="tm-list-item-name">Birra chiara media <span class="tm-list-item-price">€6.50</span></h3>
-        <p class="tm-list-item-description">Spillata dal mastro birraio.</p>
-      </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section id="chi-siamo">
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1000&q=80" alt="Pizza artigianale">
+        <div>
+            <div class="tag">La nostra passione</div>
+            <h2>Una storia fatta di tradizione e sapore.</h2>
+            <p>
+                Da sempre portiamo in tavola il meglio della cucina
+                italiana. Le nostre pizze nascono da ingredienti
+                freschi, farine selezionate e tanta passione.
+                Ogni impasto racconta una storia, ogni morso
+                è un viaggio nei sapori della tradizione.
+            </p>
+            <a href="#menu" class="btn">IL NOSTRO MENU</a>
+        </div>
     </div>
-    <div class="tm-list-item">
-      <img src="img/spuma.png" alt="Image" class="tm-list-item-img">
-      <div class="tm-black-bg tm-list-item-text">
-        <h3 class="tm-list-item-name">Spuma <span class="tm-list-item-price">€3.00</span></h3>
-        <p class="tm-list-item-description">Spuma chiara siciliana.</p>
-      </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+    <div class="section-title">
+        <small>Scopri i nostri sapori</small>
+        <h2>Il nostro Menu</h2>
+        <p>Qualità, tradizione e gusto in ogni piatto.</p>
     </div>
-  </div>
-</div>
+
+    <div class="menu-categories">
+        <button class="category-btn active" onclick="showCategory('pizze',this)">🍕 Pizze</button>
+        <button class="category-btn" onclick="showCategory('dolci',this)">🍰 Dolci</button>
+        <button class="category-btn" onclick="showCategory('bevande',this)">🥤 Bevande</button>
+    </div>
+
+    <div class="menu-grid">
+
+        <!-- PIZZE -->
+        <div class="menu-card" data-category="pizze">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=700" alt="Margherita">
+            <div class="card-content">
+                <div class="card-heading"><h3>Margherita</h3><span class="price">€7,00</span></div>
+                <p>Pomodoro San Marzano, mozzarella fior di latte, basilico e olio EVO.</p>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="pizze">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700" alt="Diavola">
+            <div class="card-content">
+                <div class="card-heading"><h3>Diavola</h3><span class="price">€9,00</span></div>
+                <p>Pomodoro, mozzarella, salame piccante e origano.</p>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="pizze">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=700" alt="Quattro formaggi">
+            <div class="card-content">
+                <div class="card-heading"><h3>4 Formaggi</h3><span class="price">€10,00</span></div>
+                <p>Mozzarella, gorgonzola, provola, parmigiano.</p>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="pizze">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Capricciosa">
+            <div class="card-content">
+                <div class="card-heading"><h3>Capricciosa</h3><span class="price">€10,00</span></div>
+                <p>Pomodoro, mozzarella, prosciutto cotto, funghi, olive e carciofi.</p>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="pizze">
+            <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=700" alt="Bufalina">
+            <div class="card-content">
+                <div class="card-heading"><h3>Bufalina</h3><span class="price">€11,00</span></div>
+                <p>Pomodoro, mozzarella di bufala, basilico e olio EVO.</p>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="pizze">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700" alt="Prosciutto e funghi">
+            <div class="card-content">
+                <div class="card-heading"><h3>Prosciutto e Funghi</h3><span class="price">€9,50</span></div>
+                <p>Pomodoro, mozzarella, prosciutto cotto e funghi champignon.</p>
+            </div>
+        </div>
+
+        <!-- DOLCI -->
+        <div class="menu-card hidden" data-category="dolci">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Torta al cioccolato">
+            <div class="card-content">
+                <div class="card-heading"><h3>Torta al cioccolato</h3><span class="price">€5,00</span></div>
+                <p>Deliziosa torta al cioccolato fondente.</p>
+            </div>
+        </div>
+
+        <div class="menu-card hidden" data-category="dolci">
+            <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=700" alt="Tiramisù">
+            <div class="card-content">
+                <div class="card-heading"><h3>Tiramisù</h3><span class="price">€5,00</span></div>
+                <p>Crema al mascarpone, savoiardi e caffè.</p>
+            </div>
+        </div>
+
+        <div class="menu-card hidden" data-category="dolci">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700" alt="Gelato">
+            <div class="card-content">
+                <div class="card-heading"><h3>Gelato artigianale</h3><span class="price">€4,00</span></div>
+                <p>Tre gusti a scelta tra le nostre specialità.</p>
+            </div>
+        </div>
+
+        <!-- BEVANDE -->
+        <div class="menu-card hidden" data-category="bevande">
+            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=700" alt="Coca Cola">
+            <div class="card-content">
+                <div class="card-heading"><h3>Cola</h3><span class="price">€3,00</span></div>
+                <p>Lattina da 33 cl.</p>
+            </div>
+        </div>
+
+        <div class="menu-card hidden" data-category="bevande">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700" alt="Bibita fresca">
+            <div class="card-content">
+                <div class="card-heading"><h3>Aranciata</h3><span class="price">€3,00</span></div>
+                <p>Aranciata fresca da 33 cl.</p>
+            </div>
+        </div>
+
+        <div class="menu-card hidden" data-category="bevande">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=700" alt="Acqua">
+            <div class="card-content">
+                <div class="card-heading"><h3>Acqua</h3><span class="price">€2,00</span></div>
+                <p>Acqua naturale o frizzante da 1 litro.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROMO -->
+<section class="special">
+    <div class="tag">La qualità prima di tutto</div>
+    <h2>La felicità ha il profumo della pizza.</h2>
+    <p>Ti aspettiamo per condividere insieme i sapori più autentici.</p>
+    <a href="#contatti" class="btn">VIENI A TROVARCI</a>
+</section>
+
+<!-- CONTATTI -->
+<section class="contacts" id="contatti">
+    <div class="section-title">
+        <small>Siamo qui per te</small>
+        <h2>Contatti e Orari</h2>
+        <p>Ti aspettiamo nel nostro ristorante!</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <div class="emoji">📍</div>
+            <h3>Dove siamo</h3>
+            <p>Inserisci qui il tuo indirizzo<br> Città, Italia</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="emoji">📞</div>
+            <h3>Telefono</h3>
+            <p>+39 000 000 0000<br>Prenota il tuo tavolo</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="emoji">🕒</div>
+            <h3>Orari</h3>
+            <p>Martedì - Domenica<br>12:00 - 14:30<br>19:00 - 23:30</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">LA DOLCE <span>PIZZA.</span></div>
+    <p>© 2026 La Dolce Pizza - Tutti i diritti riservati.</p>
+    <p>Realizzato con ❤️ e passione italiana.</p>
+</footer>
+
+<script>
+function showCategory(category, button) {
+    document.querySelectorAll('.menu-card').forEach(card => {
+        card.classList.toggle(
+            'hidden',
+            card.dataset.category !== category
+        );
+    });
+
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+</script>
+
+</body>
+</html>
+
